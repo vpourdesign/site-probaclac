@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://probaclac.ca/meilleur-probiotique-voyage">
 <link rel="alternate" hreflang="fr-CA" href="https://probaclac.ca/meilleur-probiotique-voyage">
+<link rel="alternate" hreflang="en-CA" href="https://probaclac.ca/en/best-travel-probiotic">
 <link rel="alternate" hreflang="x-default" href="https://probaclac.ca/meilleur-probiotique-voyage">
 <style>
 /* ─────────────────────────────────────────────────────────────────
@@ -2062,7 +2063,14 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 .calc__box{ border-radius:22px; background:var(--paper); padding:clamp(1.3rem,2.6vw,2.2rem); box-shadow:0 2px 6px rgba(80,60,0,.08), 0 26px 60px rgba(80,60,0,.18); }
 .calc__row{ display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
 .calc__row label{ font-weight:700; letter-spacing:-.015em; font-size:1.1rem; }
-.calc__in{ font:inherit; font-weight:700; font-size:1.5rem; width:7rem; padding:.55rem .8rem; border:2px solid var(--ink); border-radius:12px; background:#fff; color:var(--ink); font-variant-numeric:tabular-nums; }
+.calc__step{ display:inline-flex; align-items:center; gap:.4rem; padding:.3rem; border:2px solid var(--ink); border-radius:999px; background:var(--paper); }
+.calc__btn{ width:2.9rem; height:2.9rem; flex:none; display:grid; place-items:center; border:0; border-radius:50%; background:var(--ink); color:var(--paper); font:inherit; font-size:1.6rem; font-weight:700; line-height:1; cursor:pointer; transition:background-color .25s var(--ease), color .25s var(--ease), transform .2s var(--ease); -webkit-tap-highlight-color:transparent; }
+.calc__btn:hover{ background:var(--voyage); color:var(--ink); }
+.calc__btn:active{ transform:scale(.92); }
+.calc__btn:focus-visible{ outline:3px solid var(--voyage); outline-offset:2px; }
+.calc__btn:disabled{ opacity:.3; cursor:default; background:var(--ink); color:var(--paper); transform:none; }
+.calc__in{ font:inherit; font-weight:700; font-size:1.6rem; width:3.6rem; padding:.2rem 0; border:0; border-radius:8px; background:transparent; color:var(--ink); text-align:center; font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+.calc__in:focus{ outline:none; }
 .calc__in:focus-visible{ outline:3px solid var(--voyage); outline-offset:2px; }
 .calc__out{ margin:1.4rem 0 0; padding-top:1.2rem; border-top:1px solid var(--rule); }
 .calc__big{ display:flex; align-items:baseline; gap:.6rem; margin:0 0 .5rem; font-size:clamp(3.2rem,6vw,5rem); font-weight:700; letter-spacing:-.055em; line-height:.9; font-variant-numeric:tabular-nums; }
@@ -2482,7 +2490,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="foire-aux-questions.html">FAQ</a>
   </div>
   <div class="nav__right">
-    <div class="nav__lang"><span class="cur">FR</span><span class="sep">/</span><a href="en/travel-probiotic.html">EN</a></div>
+    <div class="nav__lang"><span class="cur">FR</span><span class="sep">/</span><a href="en/best-travel-probiotic.html">EN</a></div>
   </div>
 </nav>
 
@@ -2665,7 +2673,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="calc__box">
         <div class="calc__row">
           <label for="jours">Durée du voyage, en jours</label>
-          <input class="calc__in" id="jours" type="number" inputmode="numeric" min="1" max="120" value="7">
+          <div class="calc__step">
+            <button class="calc__btn" type="button" data-step="-1" aria-label="Retirer un jour" aria-controls="jours">&minus;</button>
+            <input class="calc__in" id="jours" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="7">
+            <button class="calc__btn" type="button" data-step="1" aria-label="Ajouter un jour" aria-controls="jours">+</button>
+          </div>
         </div>
         <div class="calc__out" aria-live="polite">
           <p class="calc__big"><em style="font-style:normal" id="capN">24</em><span>capsules</span></p>
@@ -3074,7 +3086,18 @@ document.querySelectorAll('.faq__q').forEach(btn=>{
     f.textContent=fl[0];
     h.textContent='(5 jours avant + '+d+' jour'+(d>1?'s':'')+' de voyage) \u00d7 2 capsules par jour.';
   }
-  inp.addEventListener('input',upd); upd();
+  function clamp(v){ return Math.max(1,Math.min(120,v)); }
+  var btns=document.querySelectorAll('.calc__btn');
+  function sync(){ var d=parseInt(inp.value,10)||1; btns[0].disabled=d<=1; btns[1].disabled=d>=120; }
+  btns.forEach(function(b){ b.addEventListener('click',function(){
+    inp.value=clamp((parseInt(inp.value,10)||1)+Number(b.dataset.step)); upd(); sync();
+  }); });
+  inp.addEventListener('input',function(){ inp.value=inp.value.replace(/[^0-9]/g,'').slice(0,3); upd(); sync(); });
+  inp.addEventListener('blur',function(){ inp.value=clamp(parseInt(inp.value,10)||1); upd(); sync(); });
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){ e.preventDefault(); inp.value=clamp((parseInt(inp.value,10)||1)+(e.key==='ArrowUp'?1:-1)); upd(); sync(); }
+  });
+  upd(); sync();
 })();
 </script>
 <script>
