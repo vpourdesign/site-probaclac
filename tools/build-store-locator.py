@@ -10,6 +10,7 @@ Usage : python3 tools/build-store-locator.py   (depuis site-2026/)
 import json, re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+STORES_V = json.loads((ROOT / "assets/stores/stores.json").read_text(encoding="utf-8"))["v"].replace("-", "")
 
 LEAFLET = (
     '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">\n'
@@ -162,7 +163,7 @@ T = {
   "desc":"Trouvez une pharmacie ou un magasin qui vend les probiotiques Probaclac près de chez vous : Jean Coutu, Familiprix, Uniprix, Pharmaprix, Brunet, Proxim et plus.",
   "lang_swap":('<div class="nav__lang"><span class="cur">FR</span><span class="sep">/</span><a href="en/faq.html">EN</a></div>',
                '<div class="nav__lang"><span class="cur">FR</span><span class="sep">/</span><a href="en/where-to-buy.html">EN</a></div>'),
-  "data":"assets/stores/stores.js",
+  "data":"assets/stores/stores.js?v=" + STORES_V,
   "eyebrow":"Où acheter",
   "h1":"Trouvez Probaclac près de chez vous.",
   "lead":"Nos probiotiques sont offerts dans des milliers de pharmacies au Canada. Entrez votre code postal ou votre ville pour voir les plus proches.",
@@ -187,7 +188,7 @@ T = {
   "desc":"Find a pharmacy or store that carries Probaclac probiotics near you: Shoppers Drug Mart, Rexall, Jean Coutu, London Drugs, Familiprix, Uniprix and more.",
   "lang_swap":('<div class="nav__lang"><a href="../foire-aux-questions.html">FR</a><span class="sep">/</span><span class="cur">EN</span></div>',
                '<div class="nav__lang"><a href="../ou-acheter.html">FR</a><span class="sep">/</span><span class="cur">EN</span></div>'),
-  "data":"../assets/stores/stores.js",
+  "data":"../assets/stores/stores.js?v=" + STORES_V,
   "eyebrow":"Where to buy",
   "h1":"Find Probaclac near you.",
   "lead":"Our probiotics are sold in thousands of pharmacies across Canada. Enter your postal code or city to see the closest ones.",
@@ -471,8 +472,9 @@ def build(key):
     end = src.index("<footer class=\"pbl-foot\">")
     src = src[:start] + markup(t).lstrip() + "\n" + src[end:]
     js = JS.replace("__STR__", json.dumps(JS_STR[key], ensure_ascii=False)).replace("__DATA__", json.dumps(t["data"]))
-    tail = '<script defer src="' + ('' if fr else '../') + 'assets/mobile-nav.js"></script>'
-    assert tail in src, "mobile-nav script not found"
+    m = re.search(r'<script defer src="' + ('' if fr else r'\.\./') + r'assets/mobile-nav\.js(?:\?v=[^"]*)?"></script>', src)
+    assert m, "mobile-nav script not found"
+    tail = m.group(0)
     src = src.replace(tail, LEAFLET_JS + js.strip() + "\n" + tail, 1)
     (ROOT / t["file"]).write_text(src, encoding="utf-8")
     print("wrote", t["file"], len(src))

@@ -1026,7 +1026,7 @@ document.querySelectorAll(".mega__cats button").forEach(b => {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
 (function(){
-  const S = {"near": "{n} pharmacies within 25 km of {p}", "near1": "1 pharmacy within 25 km of {p}", "far": "No pharmacy within 25 km of {p}. Here are the closest ones.", "none": "We couldn’t find that address. Try a full postal code, for example M5V 2T6.", "loading": "Searching…", "here": "your location", "load_err": "The pharmacy list couldn’t load. Please reload the page.", "area": "this area", "geo_err": "Your location isn’t available. Enter your postal code instead.", "dir": "Directions", "km": "km", "total": "{n} retailers across Canada", "you": "You are here", "dec": "."}, DATA_URL = "../assets/stores/stores.js";
+  const S = {"near": "{n} pharmacies within 25 km of {p}", "near1": "1 pharmacy within 25 km of {p}", "far": "No pharmacy within 25 km of {p}. Here are the closest ones.", "none": "We couldn’t find that address. Try a full postal code, for example M5V 2T6.", "loading": "Searching…", "here": "your location", "load_err": "The pharmacy list couldn’t load. Please reload the page.", "area": "this area", "geo_err": "Your location isn’t available. Enter your postal code instead.", "dir": "Directions", "km": "km", "total": "{n} retailers across Canada", "you": "You are here", "dec": "."}, DATA_URL = "../assets/stores/stores.js?v=20261130";
   const $ = id => document.getElementById(id);
   const form=$('slForm'), q=$('slQ'), status=$('slStatus'), items=$('slItems'), empty=$('slEmpty'),
         more=$('slMore'), sel=$('slBanner'), split=$('slSplit'), areaBtn=$('slArea');
