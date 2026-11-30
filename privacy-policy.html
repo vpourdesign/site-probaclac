@@ -682,7 +682,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="blogue.html">Blogue</a>
     <a href="blogue.html">Blogue</a>
     <a href="foire-aux-questions.html">FAQ</a>
-    <a class="nav-buy" href="https://monprobiotique.ca" target="_blank" rel="noopener">Achat en ligne</a>
+    <button class="nav__btn" id="buyToggle" aria-expanded="false" aria-controls="megaBuy">Achat<span class="chev" aria-hidden="true"></span></button>
   </div>
   <div class="nav__right">
     <div class="nav__lang"><span class="cur">FR</span><span class="sep">/</span><a href="en/privacy-policy.html">EN</a></div>
@@ -691,6 +691,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ─── MEGA MENU — À propos (injecté) ─── -->
 <div class="mega__backdrop" id="megaBackdrop" aria-hidden="true"></div>
+<div class="mega mega--about mega--buy" id="megaBuy" role="region" aria-label="Achat" hidden>
+  <div class="about__inner">
+    <div class="about__left">
+      <div class="eyebrow"><span class="dot"></span>Achat</div>
+      <h3>Où trouver Probaclac.</h3>
+      <p>En ligne avec livraison chez vous, ou en pharmacie près de chez vous.</p>
+    </div>
+    <div class="about__rows">
+      <a class="about-row" href="https://monprobiotique.ca" target="_blank" rel="noopener">
+        <span class="body"><span class="title">Acheter en ligne</span><span class="desc">Commandez sur monprobiotique.ca et recevez-le à la maison.</span></span>
+        <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="about-row" href="ou-acheter.html">
+        <span class="body"><span class="title">Trouver un magasin</span><span class="desc">Les pharmacies et magasins près de chez vous qui offrent Probaclac.</span></span>
+        <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</div>
+
 <div class="mega mega--about" id="megaAbout" role="region" aria-label="À propos" hidden>
   <div class="about__inner">
     <div class="about__left">
@@ -713,10 +733,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </a>
       <a class="about-row" href="histoire.html">
         <span class="body"><span class="title">Notre histoire</span><span class="desc">Une aventure québécoise et familiale, née au début des années 2000.</span></span>
-        <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-      <a class="about-row store-row" href="ou-acheter.html">
-        <span class="body"><span class="title">Trouver un magasin</span><span class="desc">Les pharmacies et magasins près de chez vous qui offrent Probaclac.</span></span>
         <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>
@@ -905,6 +921,7 @@ document.querySelectorAll(".mega__cats button").forEach(b => {
   const menus = [
     { btn: document.getElementById("megaToggle"),  panel: document.getElementById("mega"),      open: false },
     { btn: document.getElementById("aboutToggle"), panel: document.getElementById("megaAbout"), open: false },
+    { btn: document.getElementById("buyToggle"),   panel: document.getElementById("megaBuy"),   open: false },
   ].filter(m => m.btn && m.panel);
   if(!menus.length) return;
 
@@ -931,6 +948,6 @@ document.querySelectorAll(".mega__cats button").forEach(b => {
 })();
 
 </script>
-<script defer src="assets/mobile-nav.js"></script>
+<script defer src="assets/mobile-nav.js?v=20261130"></script>
 </body>
 </html>

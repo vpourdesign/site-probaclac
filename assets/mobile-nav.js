@@ -50,16 +50,17 @@
     return out;
   }
 
-  /* ── « À propos » : les rangées du méga-menu correspondant ── */
-  function about() {
+  /* ── « À propos » et « Achat » : les rangées du méga-menu correspondant ── */
+  function about(id) {
+    id = id || 'megaAbout';
     var out = [];
-    Array.prototype.forEach.call(document.querySelectorAll('#megaAbout .about-row'), function (a) {
+    Array.prototype.forEach.call(document.querySelectorAll('#' + id + ' .about-row'), function (a) {
       var t = a.querySelector('.title');
-      out.push({ url: a.getAttribute('href'), name: t ? t.textContent.trim() : a.textContent.trim() });
+      out.push({ url: a.getAttribute('href'), name: t ? t.textContent.trim() : a.textContent.trim(), target: a.getAttribute('target') });
     });
     if (!out.length) {
-      Array.prototype.forEach.call(document.querySelectorAll('#megaAbout a'), function (a) {
-        out.push({ url: a.getAttribute('href'), name: a.textContent.trim() });
+      Array.prototype.forEach.call(document.querySelectorAll('#' + id + ' a'), function (a) {
+        out.push({ url: a.getAttribute('href'), name: a.textContent.trim(), target: a.getAttribute('target') });
       });
     }
     return out;
@@ -98,6 +99,17 @@
       esc(label(document.getElementById('aboutToggle'))) + '</span><div class="navdrawer__list">';
     abouts.forEach(function (a) {
       html += '<a class="navdrawer__link" href="' + esc(a.url) + '">' + esc(a.name) + ARROW + '</a>';
+    });
+    html += '</div></div>';
+  }
+
+  var buys = about('megaBuy');
+  if (buys.length) {
+    html += '<div class="navdrawer__grp"><span class="navdrawer__lbl">' +
+      esc(label(document.getElementById('buyToggle'))) + '</span><div class="navdrawer__list">';
+    buys.forEach(function (a) {
+      html += '<a class="navdrawer__link" href="' + esc(a.url) + '"' +
+        (a.target ? ' target="_blank" rel="noopener"' : '') + '>' + esc(a.name) + ARROW + '</a>';
     });
     html += '</div></div>';
   }
@@ -145,7 +157,7 @@
   burger.addEventListener('click', function () {
     if (!open) {
       /* On ferme les méga-menus du bureau avant d'ouvrir le panneau. */
-      ['megaToggle', 'aboutToggle'].forEach(function (id) {
+      ['megaToggle', 'aboutToggle', 'buyToggle'].forEach(function (id) {
         var b = document.getElementById(id);
         if (b && b.getAttribute('aria-expanded') === 'true') b.click();
       });
