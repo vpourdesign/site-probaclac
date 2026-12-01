@@ -2833,7 +2833,9 @@ document.querySelectorAll(".mega__cats button").forEach(b => {
 <script>
 document.querySelectorAll('.faq__q').forEach(btn=>{
   btn.addEventListener('click',()=>{
-    const item=btn.closest('.faq'); const open=item.classList.toggle('open');
+    const item=btn.closest('.faq'); const open=!item.classList.contains('open');
+    item.parentElement.querySelectorAll('.faq.open').forEach(o=>{ o.classList.remove('open'); o.querySelector('.faq__q').setAttribute('aria-expanded','false'); });
+    item.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open?'true':'false');
   });
 });

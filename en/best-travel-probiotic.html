@@ -2128,7 +2128,8 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 /* FAQ plus lisible */
 #faq .faq__q{ font-size:clamp(1.1rem,1.35vw,1.32rem); }
 #faq .faq__q:hover, #faq .faq.open .faq__q{ color:var(--ink); }
-#faq .faq.open .faq__q span:first-child{ background:linear-gradient(transparent 60%, var(--voyage) 60%, var(--voyage) 92%, transparent 92%); }
+#faq .faq__hl{ background:transparent; color:inherit; padding:0 .12em; margin:0 -.12em; -webkit-box-decoration-break:clone; box-decoration-break:clone; transition:background-color .3s var(--ease); }
+#faq .faq.open .faq__hl{ background:var(--voyage); }
 #faq .faq__a{ font-size:clamp(1.02rem,1.1vw,1.1rem); color:var(--ink2); }
 #faq .faq__q:focus-visible{ outline-color:var(--ink); }
 
@@ -2819,7 +2820,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="faqlist r">
         <div class="faq">
           <button class="faq__q" aria-expanded="false" id="mv-q1" aria-controls="mv-p1">
-            <span>Why is Probaclac Travelers the best probiotic for travel?</span><span class="faq__ic" aria-hidden="true"></span>
+            <span><mark class="faq__hl">Why is Probaclac Travelers the best probiotic for travel?</mark></span><span class="faq__ic" aria-hidden="true"></span>
           </button>
           <div class="faq__panel" role="region" aria-labelledby="mv-q1" id="mv-p1">
             <div class="faq__inner"><p class="faq__a">Probaclac Travelers (NPN 80108358) is approved by Health Canada to reduce the risk of traveler&rsquo;s diarrhea, requires no refrigeration and is started five days before departure. Its multi-strain formula (NPN 80108358) combines 9 probiotic strains and vitamin C, with 6.5 billion active cells per capsule guaranteed until the expiry date, without refrigeration.</p></div>
@@ -2827,7 +2828,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="faq">
           <button class="faq__q" aria-expanded="false" id="mv-q2" aria-controls="mv-p2">
-            <span>When should I start a probiotic before a trip?</span><span class="faq__ic" aria-hidden="true"></span>
+            <span><mark class="faq__hl">When should I start a probiotic before a trip?</mark></span><span class="faq__ic" aria-hidden="true"></span>
           </button>
           <div class="faq__panel" role="region" aria-labelledby="mv-q2" id="mv-p2">
             <div class="faq__inner"><p class="faq__a">For Probaclac Travelers, the label says to start 5 days before the trip and continue for its entire duration, one capsule twice a day, at breakfast and dinner. Traveler&rsquo;s diarrhea usually appears within the first 3 to 5 days of the stay, which is why it helps to start before you leave.</p></div>
@@ -2835,7 +2836,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="faq">
           <button class="faq__q" aria-expanded="false" id="mv-q3" aria-controls="mv-p3">
-            <span>Can a probiotic prevent traveler's diarrhea?</span><span class="faq__ic" aria-hidden="true"></span>
+            <span><mark class="faq__hl">Can a probiotic prevent traveler's diarrhea?</mark></span><span class="faq__ic" aria-hidden="true"></span>
           </button>
           <div class="faq__panel" role="region" aria-labelledby="mv-q3" id="mv-p3">
             <div class="faq__inner"><p class="faq__a">Probaclac Travelers is approved by Health Canada to reduce the risk of traveler&rsquo;s diarrhea. It reduces the risk, it does not eliminate it: hygiene precautions remain essential, such as avoiding tap water and ice, choosing well-cooked food and washing your hands often.</p></div>
@@ -2843,7 +2844,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="faq">
           <button class="faq__q" aria-expanded="false" id="mv-q4" aria-controls="mv-p4">
-            <span>Which probiotic should I take for a trip down South or to Asia?</span><span class="faq__ic" aria-hidden="true"></span>
+            <span><mark class="faq__hl">Which probiotic should I take for a trip down South or to Asia?</mark></span><span class="faq__ic" aria-hidden="true"></span>
           </button>
           <div class="faq__panel" role="region" aria-labelledby="mv-q4" id="mv-p4">
             <div class="faq__inner"><p class="faq__a">Tropical, subtropical and developing regions, including Asia, Africa, the Middle East and Central or South America, carry a higher risk of traveler&rsquo;s diarrhea: 60 to 80% of travelers are affected there. The same formula works for all these destinations. What matters is starting before you leave and continuing throughout the stay.</p></div>
@@ -2851,7 +2852,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="faq">
           <button class="faq__q" aria-expanded="false" id="mv-q5" aria-controls="mv-p5">
-            <span>Do I need to refrigerate my probiotic when traveling?</span><span class="faq__ic" aria-hidden="true"></span>
+            <span><mark class="faq__hl">Do I need to refrigerate my probiotic when traveling?</mark></span><span class="faq__ic" aria-hidden="true"></span>
           </button>
           <div class="faq__panel" role="region" aria-labelledby="mv-q5" id="mv-p5">
             <div class="faq__inner"><p class="faq__a">Not with Probaclac Travelers, which requires no refrigeration. Store the bottle away from humidity. This is an important criterion for a travel probiotic, since the cold chain is hard to maintain in a suitcase or a hotel room.</p></div>
@@ -2859,7 +2860,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="faq">
           <button class="faq__q" aria-expanded="false" id="mv-q6" aria-controls="mv-p6">
-            <span>How many capsules should I pack for my trip?</span><span class="faq__ic" aria-hidden="true"></span>
+            <span><mark class="faq__hl">How many capsules should I pack for my trip?</mark></span><span class="faq__ic" aria-hidden="true"></span>
           </button>
           <div class="faq__panel" role="region" aria-labelledby="mv-q6" id="mv-p6">
             <div class="faq__inner"><p class="faq__a">Add 5 days before departure to the number of days of the trip, then multiply by 2 capsules a day. The 30-capsule bottle covers a trip of 10 days or less. The 60-capsule bottle covers a trip of 11 to 25 days.</p></div>
@@ -2867,7 +2868,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="faq">
           <button class="faq__q" aria-expanded="false" id="mv-q7" aria-controls="mv-p7">
-            <span>Can I give a travel probiotic to a child?</span><span class="faq__ic" aria-hidden="true"></span>
+            <span><mark class="faq__hl">Can I give a travel probiotic to a child?</mark></span><span class="faq__ic" aria-hidden="true"></span>
           </button>
           <div class="faq__panel" role="region" aria-labelledby="mv-q7" id="mv-p7">
             <div class="faq__inner"><p class="faq__a">Probaclac Travelers is for teens aged 12 and over and adults. For a younger child, Probaclac offers formulas for ages 1 to 3 and for ages 3 and up. Talk to your pharmacist before you leave, especially for a high-risk destination.</p></div>
@@ -2875,7 +2876,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="faq">
           <button class="faq__q" aria-expanded="false" id="mv-q8" aria-controls="mv-p8">
-            <span>Can I take a probiotic and an antibiotic while traveling?</span><span class="faq__ic" aria-hidden="true"></span>
+            <span><mark class="faq__hl">Can I take a probiotic and an antibiotic while traveling?</mark></span><span class="faq__ic" aria-hidden="true"></span>
           </button>
           <div class="faq__panel" role="region" aria-labelledby="mv-q8" id="mv-p8">
             <div class="faq__inner"><p class="faq__a">Yes, as long as you space them out. The Probaclac Travelers label says to take it at least 2 to 3 hours before or after an antibiotic or antifungal. Ask your pharmacist, who knows your medication.</p></div>
@@ -2883,7 +2884,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="faq">
           <button class="faq__q" aria-expanded="false" id="mv-q9" aria-controls="mv-p9">
-            <span>Traveler's diarrhea or stomach flu: what's the difference?</span><span class="faq__ic" aria-hidden="true"></span>
+            <span><mark class="faq__hl">Traveler's diarrhea or stomach flu: what's the difference?</mark></span><span class="faq__ic" aria-hidden="true"></span>
           </button>
           <div class="faq__panel" role="region" aria-labelledby="mv-q9" id="mv-p9">
             <div class="faq__inner"><p class="faq__a">Traveler&rsquo;s diarrhea is a gastroenteritis caught while traveling. It is most often bacterial, mainly enterotoxigenic <i>Escherichia coli</i>, and is spread by contaminated water and food. It usually appears within the first 3 to 5 days, as watery diarrhea without fever or blood. See a health professional if you have a fever, blood in the stool or signs of dehydration.</p></div>
@@ -2891,7 +2892,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="faq">
           <button class="faq__q" aria-expanded="false" id="mv-q10" aria-controls="mv-p10">
-            <span>Can probiotics cause discomfort at first?</span><span class="faq__ic" aria-hidden="true"></span>
+            <span><mark class="faq__hl">Can probiotics cause discomfort at first?</mark></span><span class="faq__ic" aria-hidden="true"></span>
           </button>
           <div class="faq__panel" role="region" aria-labelledby="mv-q10" id="mv-p10">
             <div class="faq__inner"><p class="faq__a">When starting, some people feel temporary bloating or gas. Starting 5 days before departure, as the Probaclac Travelers label indicates, lets you get through this period at home rather than on your trip.</p></div>
@@ -3080,6 +3081,16 @@ document.querySelectorAll(".mega__cats button").forEach(b => {
   document.addEventListener("keydown", e => { if(e.key === "Escape") closeAll(null); });
 })();
 
+</script>
+<script>
+document.querySelectorAll('.faq__q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.closest('.faq'); const open=!item.classList.contains('open');
+    item.parentElement.querySelectorAll('.faq.open').forEach(o=>{ o.classList.remove('open'); o.querySelector('.faq__q').setAttribute('aria-expanded','false'); });
+    item.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open?'true':'false');
+  });
+});
 </script>
 <script defer src="../assets/mobile-nav.js?v=20261130"></script>
 <script>
