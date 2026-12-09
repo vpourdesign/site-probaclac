@@ -1986,6 +1986,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .ah__arr:hover{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
 .ah__arr--prev{ left:clamp(.7rem,1.6vw,1.4rem); }
 .ah__arr--next{ right:clamp(.7rem,1.6vw,1.4rem); }
+/* slides « carte » (SCI, Voyageurs) : carte arrondie, pot à gauche coupé par le bas, copy à droite */
+.ah__card{ --r:clamp(18px,2.4vw,34px); position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  height:min(calc((100vw - 2 * var(--margin)) / 2.3326), calc(100% - 2.5rem)); aspect-ratio:1024/439;
+  border-radius:var(--r); background:var(--cbg);
+  clip-path:inset(-40% -2% 0 -2% round 0 0 var(--r) var(--r)); }
+.ah__cardbg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:var(--r); }
+.ah__bottle{ position:absolute; z-index:1; left:23%; bottom:-16%; transform:translateX(-50%); height:104%; width:auto; max-width:none; filter:drop-shadow(0 24px 28px var(--shadow,rgba(0,60,80,.3))); }
+.ah__cardcopy{ position:absolute; z-index:2; left:52%; right:6%; top:50%; transform:translateY(-50%);
+  display:flex; flex-direction:column; align-items:flex-start; gap:clamp(1.2rem,2.4vw,2.2rem); }
+.ah__card .ah__title{ color:var(--ctxt,var(--ink)); letter-spacing:-.04em; line-height:.98; font-size:clamp(2rem,4.6vw,4.9rem); }
+.ah__card .ah__title .w{ margin-right:-.12em; }
+.ah__card .ah__cta{ font-size:clamp(.95rem,1.15vw,1.12rem); letter-spacing:.012em; line-height:1; padding:1.2rem 2rem; }
+.ah__card .ah__cta .arr{ line-height:1; }
 @media(max-width:760px){
   /* mobile : image pleine largeur, copy dessous */
   .ah{ padding-top:calc(64px + .9rem); }
@@ -2001,6 +2014,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   .ah__arr{ top:calc(100vw / 2.064 / 2); width:38px; height:38px; }
   .ah__arr--prev{ left:.6rem; }
   .ah__arr--next{ right:.6rem; }
+  /* carte mobile : pot centré, titre et bouton empilés dessous */
+  .ah__card{ position:relative; left:auto; top:auto; transform:none; height:auto; aspect-ratio:auto; clip-path:none; overflow:hidden;
+    margin:1.2rem var(--margin) 0; padding:0 1.5rem 2rem; display:flex; flex-direction:column; }
+  .ah__cardbg{ height:62%; object-position:8% 0; border-radius:0; }
+  .ah__card::after{ content:""; position:absolute; left:0; right:0; top:44%; height:19%; background:linear-gradient(to bottom,transparent,var(--cbg) 92%); pointer-events:none; }
+  .ah__bottle{ position:relative; left:auto; bottom:auto; transform:none; display:block; height:auto; width:52%; margin:2.2rem auto 1.8rem; }
+  .ah__cardcopy{ position:relative; left:auto; right:auto; top:auto; transform:none; gap:1.4rem; }
+  .ah__card .ah__title{ font-size:clamp(1.9rem,9vw,2.15rem); }
+  .ah__card .ah__cta{ width:100%; justify-content:center; padding-inline:1rem; font-size:clamp(.88rem,3.9vw,.98rem); }
 }
 @media(prefers-reduced-motion:reduce){ .ah__title .w>span{ transform:none !important; } }
 
@@ -2153,23 +2175,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="ah" id="hero">
   <div class="ah__frame" id="ahFrame">
     <div class="ah__slide on" data-i="0" style="--c:#00b5d2;">
-      <div class="ah__media"><img src="../assets/slider-2026-a.avif" alt="Probaclac IBS, probiotic for irritable bowel syndrome" fetchpriority="high"></div>
-      <div class="ah__copy">
-        <div class="ah__copytxt">
-          <div class="ah__eyebrow">New product</div>
-          <h2 class="ah__title" data-split-hero>Probiotic for irritable bowel syndrome</h2>
+      <div class="ah__card" style="--cbg:#00b5d2;--ctxt:#fff;--shadow:rgba(0,60,80,.3);">
+        <img class="ah__cardbg" src="../assets/bg-slider-sci.webp" alt="Turquoise background with a halo of white dots and a stylized outline of the intestine" width="3840" height="1646" fetchpriority="high">
+        <img class="ah__bottle" src="../assets/bottle-sci-trim.webp" alt="Bottle of Probaclac IBS / SCI, 10 billion active cells probiotic for irritable bowel syndrome, 45 vegetable capsules" width="901" height="1652" fetchpriority="high">
+        <div class="ah__cardcopy">
+          <h2 class="ah__title" data-split-hero>Relieve the symptoms of Irritable Bowel Syndrome</h2>
+          <a class="btn btn--solid ah__cta mag" href="probiotic-for-ibs.html">Discover Probaclac IBS<span class="arr">→</span></a>
         </div>
-        <a class="btn btn--solid ah__cta mag" href="probiotic-for-ibs.html">Discover<span class="arr">→</span></a>
       </div>
     </div>
-    <div class="ah__slide" data-i="1" style="--c:#ce3079;">
-      <div class="ah__media"><img src="../assets/slider-2026-b.avif" alt="Probaclac Yeast infection, vaginal probiotic" loading="lazy"></div>
-      <div class="ah__copy">
-        <div class="ah__copytxt">
-          <div class="ah__eyebrow">New product</div>
-          <h2 class="ah__title" data-split-hero>Probiotic for yeast infections</h2>
+    <div class="ah__slide" data-i="1" style="--c:#f7c600;">
+      <div class="ah__card" style="--cbg:#f7c600;--ctxt:#0a0a0a;--shadow:rgba(80,55,0,.28);">
+        <img class="ah__cardbg" src="../assets/bg-slider-voyage.webp" alt="Yellow background with a halo of white dots and a stylized palm leaf" width="3840" height="1646" loading="lazy">
+        <img class="ah__bottle" src="../assets/bottle-voyage-trim.webp" alt="Bottle of Probaclac Travelers / Voyageurs, 9 probiotic strains with vitamin C to reduce the risk of traveler&rsquo;s diarrhea" width="899" height="1650" loading="lazy">
+        <div class="ah__cardcopy">
+          <h2 class="ah__title" data-split-hero>Reduces the risk of traveler&rsquo;s diarrhea</h2>
+          <a class="btn btn--solid ah__cta mag" href="travel-probiotic.html">Discover Probaclac Travelers<span class="arr">→</span></a>
         </div>
-        <a class="btn btn--solid ah__cta mag" href="probiotic-for-yeast-infections.html">Discover<span class="arr">→</span></a>
       </div>
     </div>
     <button class="ah__arr ah__arr--prev" id="ahPrev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
