@@ -1986,6 +1986,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .ah__arr:hover{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
 .ah__arr--prev{ left:clamp(.7rem,1.6vw,1.4rem); }
 .ah__arr--next{ right:clamp(.7rem,1.6vw,1.4rem); }
+/* slides « carte » (SCI, Voyageurs) : carte arrondie, pot à gauche coupé par le bas, copy à droite */
+.ah__card{ --r:clamp(18px,2.4vw,34px); position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  height:min(calc((100vw - 2 * var(--margin)) / 2.3326), calc(100% - 2.5rem)); aspect-ratio:1024/439;
+  border-radius:var(--r); background:var(--cbg);
+  clip-path:inset(-40% -2% 0 -2% round 0 0 var(--r) var(--r)); }
+.ah__cardbg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:var(--r); }
+.ah__bottle{ position:absolute; z-index:1; left:23%; bottom:-16%; transform:translateX(-50%); height:104%; width:auto; max-width:none; filter:drop-shadow(0 24px 28px var(--shadow,rgba(0,60,80,.3))); }
+.ah__cardcopy{ position:absolute; z-index:2; left:52%; right:6%; top:50%; transform:translateY(-50%);
+  display:flex; flex-direction:column; align-items:flex-start; gap:clamp(1.2rem,2.4vw,2.2rem); }
+.ah__card .ah__title{ color:var(--ctxt,var(--ink)); letter-spacing:-.04em; line-height:.98; font-size:clamp(2rem,4.6vw,4.9rem); }
+.ah__card .ah__title .w{ margin-right:-.12em; }
+.ah__card .ah__cta{ font-size:clamp(.95rem,1.15vw,1.12rem); letter-spacing:.012em; line-height:1; padding:1.2rem 2rem; }
+.ah__card .ah__cta .arr{ line-height:1; }
 @media(max-width:760px){
   /* mobile : image pleine largeur, copy dessous */
   .ah{ padding-top:calc(64px + .9rem); }
@@ -2001,6 +2014,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   .ah__arr{ top:calc(100vw / 2.064 / 2); width:38px; height:38px; }
   .ah__arr--prev{ left:.6rem; }
   .ah__arr--next{ right:.6rem; }
+  /* carte mobile : pot centré, titre et bouton empilés dessous */
+  .ah__card{ position:relative; left:auto; top:auto; transform:none; height:auto; aspect-ratio:auto; clip-path:none; overflow:hidden;
+    margin:1.2rem var(--margin) 0; padding:0 1.5rem 2rem; display:flex; flex-direction:column; }
+  .ah__cardbg{ height:62%; object-position:8% 0; border-radius:0; }
+  .ah__card::after{ content:""; position:absolute; left:0; right:0; top:44%; height:19%; background:linear-gradient(to bottom,transparent,var(--cbg) 92%); pointer-events:none; }
+  .ah__bottle{ position:relative; left:auto; bottom:auto; transform:none; display:block; height:auto; width:52%; margin:2.2rem auto 1.8rem; }
+  .ah__cardcopy{ position:relative; left:auto; right:auto; top:auto; transform:none; gap:1.4rem; }
+  .ah__card .ah__title{ font-size:clamp(1.9rem,9vw,2.15rem); }
+  .ah__card .ah__cta{ width:100%; justify-content:center; padding-inline:1rem; font-size:clamp(.88rem,3.9vw,.98rem); }
 }
 @media(prefers-reduced-motion:reduce){ .ah__title .w>span{ transform:none !important; } }
 
@@ -2153,7 +2175,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="ah" id="hero">
   <div class="ah__frame" id="ahFrame">
     <div class="ah__slide on" data-i="0" style="--c:#00b5d2;">
-      <div class="ah__media"><img src="assets/slider-2026-a.avif" alt="Probaclac SCI, probiotique pour le syndrome du côlon irritable" fetchpriority="high"></div>
+      <div class="ah__card" style="--cbg:#00b5d2;--ctxt:#fff;--shadow:rgba(0,60,80,.3);">
+        <img class="ah__cardbg" src="assets/bg-slider-sci.webp" alt="Fond turquoise avec un halo de points blancs et le tracé stylisé d'un intestin" width="3840" height="1646" fetchpriority="high">
+        <img class="ah__bottle" src="assets/bottle-sci-trim.webp" alt="Pot de Probaclac SCI / IBS, probiotique de 10 milliards de cellules actives pour le syndrome du côlon irritable, 45 capsules végétales" width="901" height="1652" fetchpriority="high">
+        <div class="ah__cardcopy">
+          <h2 class="ah__title" data-split-hero>Soulagez les symptômes du Syndrome du côlon irritable</h2>
+          <a class="btn btn--solid ah__cta mag" href="probiotique-colon-irritable.html">Découvrez Probaclac SCI<span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="ah__slide" data-i="1" style="--c:#f7c600;">
+      <div class="ah__card" style="--cbg:#f7c600;--ctxt:#0a0a0a;--shadow:rgba(80,55,0,.28);">
+        <img class="ah__cardbg" src="assets/bg-slider-voyage.webp" alt="Fond jaune avec un halo de points blancs et une feuille de palmier stylisée" width="3840" height="1646" loading="lazy">
+        <img class="ah__bottle" src="assets/bottle-voyage-trim.webp" alt="Pot de Probaclac Voyageurs / Travelers, 9 souches de probiotiques avec vitamine C pour réduire les risques de diarrhée du voyageur" width="899" height="1650" loading="lazy">
+        <div class="ah__cardcopy">
+          <h2 class="ah__title" data-split-hero>Réduit les risques de diarrhée du voyageur</h2>
+          <a class="btn btn--solid ah__cta mag" href="probiotique-voyage.html">Découvrez Probaclac Voyageurs<span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="ah__slide" data-i="2" style="--c:#00b5d2;">
+      <div class="ah__media"><img src="assets/slider-2026-a.avif" alt="Probaclac SCI, probiotique pour le syndrome du côlon irritable" loading="lazy"></div>
       <div class="ah__copy">
         <div class="ah__copytxt">
           <div class="ah__eyebrow">Nouveau produit</div>
@@ -2162,7 +2204,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a class="btn btn--solid ah__cta mag" href="probiotique-colon-irritable.html">Découvrir<span class="arr">→</span></a>
       </div>
     </div>
-    <div class="ah__slide" data-i="1" style="--c:#ce3079;">
+    <div class="ah__slide" data-i="3" style="--c:#ce3079;">
       <div class="ah__media"><img src="assets/slider-2026-b.avif" alt="Probaclac infection à levure, probiotique vaginal" loading="lazy"></div>
       <div class="ah__copy">
         <div class="ah__copytxt">
